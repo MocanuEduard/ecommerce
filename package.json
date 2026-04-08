@@ -1,0 +1,20 @@
+{
+  "name": "ecommerce",
+  "version": "1.0.0",
+  "description": "A full-stack, production-ready e-commerce application built with React, Node.js, Express, and PostgreSQL. Features a dark luxury aesthetic, complete shopping flow, Stripe payments, and an admin dashboard.",
+  "homepage": "https://github.com/MocanuEduard/ecommerce#readme",
+  "bugs": {
+    "url": "https://github.com/MocanuEduard/ecommerce/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MocanuEduard/ecommerce.git"
+  },
+  "license": "ISC",
+  "author": "Mocanu Eduard",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  }
+}

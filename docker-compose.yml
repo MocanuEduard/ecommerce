@@ -1,0 +1,57 @@
+version: '3.9'
+
+services:
+  # ── PostgreSQL ──────────────────────────────────────────
+  postgres:
+    image: postgres:16-alpine
+    container_name: luxe_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER:     luxe
+      POSTGRES_PASSWORD: luxe_secret
+      POSTGRES_DB:       ecommerce_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/schema.sql
+
+  # ── Backend ─────────────────────────────────────────────
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: luxe_api
+    restart: unless-stopped
+    depends_on:
+      - postgres
+    environment:
+      DATABASE_URL:              postgresql://luxe:luxe_secret@postgres:5432/ecommerce_db
+      PORT:                      5000
+      NODE_ENV:                  development
+      JWT_SECRET:                change_me_super_secret_jwt_32chars
+      REFRESH_TOKEN_SECRET:      change_me_another_secret_refresh_key
+      JWT_EXPIRES_IN:            15m
+      REFRESH_TOKEN_EXPIRES_IN:  7d
+      STRIPE_SECRET_KEY:         sk_test_placeholder
+      STRIPE_WEBHOOK_SECRET:     whsec_placeholder
+      FRONTEND_URL:              http://localhost:5173
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./backend/src/uploads:/app/src/uploads
+
+  # ── Frontend ─────────────────────────────────────────────
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: luxe_ui
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "5173:80"
+
+volumes:
+  pgdata:
